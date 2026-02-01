@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Banana Bytes | Desi Crunch</title>
+    <meta name="description" content="Authentic Indian Banana Chips">
+    
+    <style>
+        /* ========================
+           1. CSS VARIABLES & RESET
+           ======================== */
+        :root {
+            /* Indian Palette */
+            --saffron: #FF9933;
+            --turmeric: #FFC107;
+            --maroon: #800000;
+            --teal: #006666;
+            --cream: #FFFBF0;
+            --gold: #D4AF37;
+            
+            --text-main: #2C1810; /* Dark Coffee Brown */
+            --text-light: #5D4037;
+            
+            --bg-body: #FFFBF0;
+            --bg-card: #FFFFFF;
+            
+            --border: #E6D5C3;
+            --radius-arch: 100px 100px 10px 10px; /* Mughal Arch Style */
+            --radius: 12px;
+            
+            --shadow: 0 4px 15px rgba(128, 0, 0, 0.05);
+            
+            --font-heading: "Georgia", "Times New Roman", serif;
+            --font-body: "Segoe UI", "Helvetica Neue", sans-serif;
+            
+            /* APP WIDTH CONSTRAINT */
+            --app-width: 480px;
+            
+            --whatsapp-green: #128C7E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: #e0e0e0; /* Desktop background */
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* SMARTPHONE WRAPPER */
+        #mobile-app-root {
+            width: 100%;
+            max-width: var(--app-width);
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+            overflow-x: hidden;
+            /* Subtle Jaali Pattern */
+            background-image: 
+                radial-gradient(var(--border) 1px, transparent 1px),
+                radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            padding-bottom: 80px; /* Space for bottom actions */
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: var(--font-heading);
+            letter-spacing: 0.5px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        /* ========================
+           2. UTILITIES & LAYOUT
+           ======================== */
+        .container {
+            padding: 0 20px;
+        }
+
+        .hidden { display: none !important; }
+        
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Left Aligned */
+            margin: 15px 0;
+        }
+        .divider-ornament::after {
+            content: "";
+            height: 1px;
+            width: 60px;
+            background: var(--maroon);
+            opacity: 0.3;
+            margin-left: 10px;
+        }
+        .divider-ornament span {
+            color: var(--maroon);
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            width: 100%; /* Full width mobile buttons */
+        }
+
+        .btn-primary {
+            background-color: var(--maroon);
+            color: var(--turmeric);
+            border: 1px solid var(--maroon);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 4px 10px rgba(18, 140, 126, 0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--maroon);
+            text-align: left; /* Left Aligned */
+            margin-bottom: 0.5rem;
+            padding: 0 20px;
+        }
+        
+        /* ========================
+           3. NAVBAR
+           ======================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            padding: 0.8rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--maroon);
+        }
+        .brand-logo span { color: var(--saffron); font-style: italic; }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* ========================
+           4. HERO VIEW
+           ======================== */
+        .hero {
+            padding: 40px 20px;
+            text-align: left; /* Left Aligned */
+            background: linear-gradient(180deg, #FFF8E7 0%, #FFFFFF 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: var(--maroon);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-family: var(--font-heading);
+            font-style: italic;
+        }
+
+        /* ========================
+           5. VERTICAL SCROLL PRODUCTS
+           ======================== */
+        .products-grid {
+            display: flex;
+            flex-direction: column; /* Vertical Stack */
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .product-img-box {
+            height: 240px;
+            background: #fff5e6;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .product-img-box svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--saffron);
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Floating Badge Left */
+        .stock-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px; /* Left align badge */
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--maroon);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: left; /* Left Aligned */
+        }
+
+        .p-name { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            margin-bottom: 5px;
+            color: var(--maroon);
+            line-height: 1.2;
+        }
+        .p-meta {
+            font-size: 0.85rem; 
+            color: var(--text-light); 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            display: block;
+            text-transform: uppercase;
+        }
+        .p-desc { 
+            color: #666; 
+            font-size: 0.9rem; 
+            margin-bottom: 20px; 
+            line-height: 1.5;
+        }
+        .p-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .p-price { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: var(--text-main); 
+        }
+        .p-price-old {
+            text-decoration: line-through; 
+            color: #aaa; 
+            font-size: 1rem; 
+            margin-right: 10px;
+            font-weight: 400;
+        }
+
+        /* ========================
+           6. PRODUCT DETAIL (MOBILE LAYOUT)
+           ======================== */
+        .product-detail-layout {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-image {
+            height: 350px;
+            background: #fff;
+            position: relative;
+            border-bottom: 4px solid var(--gold);
+        }
+        .detail-image svg { width: 120px; height: 120px; fill: var(--saffron); margin: auto; display: block; position: relative; top: 115px;}
+
+        .detail-info {
+            padding: 25px 20px 100px 20px; /* Bottom padding for fixed button */
+            text-align: left;
+        }
+
+        .detail-info h1 { 
+            font-size: 2.2rem; 
+            margin-bottom: 5px; 
+            line-height: 1.1;
+            color: var(--maroon);
+        }
+
+        .detail-price { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            color: var(--turmeric); 
+            margin-bottom: 20px; 
+            font-family: var(--font-heading); 
+        }
+
+        .meta-grid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            margin: 20px 0;
+        }
+        .meta-item { margin-bottom: 15px; }
+        .meta-item:last-child { margin-bottom: 0; }
+        .meta-item strong { display: block; font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;}
+        .meta-item span { font-size: 1rem; color: var(--text-main); font-weight: 500;}
+
+        /* STICKY BOTTOM ACTION BAR - FLOATING & ANIMATED */
+        .fixed-bottom-bar {
+            position: fixed;
+            bottom: 25px; /* Floats above bottom */
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px); /* Margins on sides */
+            max-width: calc(var(--app-width) - 40px);
+            background: transparent; /* No background bar */
+            padding: 0;
+            box-shadow: none;
+            z-index: 999;
+            border: none;
+            pointer-events: none; /* Allows clicks to pass through around the button */
+        }
+        
+        .fixed-bottom-bar .btn-whatsapp {
+            pointer-events: auto; /* Re-enable clicks on button */
+            width: 100%;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            animation: floatPulse 2s infinite ease-in-out; /* Continuous Animation */
+        }
+
+        /* Continuous Floating/Pulsing Animation */
+        @keyframes floatPulse {
+            0% { 
+                transform: translateY(0) scale(1); 
+                box-shadow: 0 8px 20px rgba(0,0,0,0.25); 
+            }
+            50% { 
+                transform: translateY(-6px) scale(1.02); 
+                box-shadow: 0 15px 30px rgba(18, 140, 126, 0.4); /* Greenish glow */
+            }
+            100% { 
+                transform: translateY(0) scale(1); 
+                box-shadow: 0 8px 20px rgba(0,0,0,0.25); 
+            }
+        }
+
+        /* PROMO MODAL STYLE */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+            padding-bottom: 20px;
+            animation: popUp 0.4s ease-out;
+        }
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* USP ICONS ROW */
+        .usp-scroller {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 20px 20px 40px;
+            scrollbar-width: none; /* Hide scrollbar */
+        }
+        .usp-scroller::-webkit-scrollbar { display: none; }
+
+        .usp-card-mini {
+            min-width: 140px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .usp-icon svg { width: 30px; height: 30px; fill: var(--maroon); margin-bottom: 10px;}
+        .usp-title-mini { font-size: 0.9rem; font-weight: 700; display: block; margin-bottom: 5px; line-height: 1.2;}
+        .usp-desc-mini { font-size: 0.75rem; color: #777; line-height: 1.3; }
+
+    </style>
+</head>
+<body>
+
+<div id="mobile-app-root">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand-logo" onclick="app.router('home')">Banana <span>Bytes</span></a>
+            <div class="nav-links">
+                <a class="nav-link" onclick="app.router('home')">Home</a>
+                <a class="nav-link" onclick="app.router('products')">Shop</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- APP CONTAINER -->
+    <main id="app">
+        
+        <!-- VIEW: HOME -->
+        <section id="view-home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Tradition in <br>Every Crunch.</h1>
+                    <div class="divider-ornament"><span>♦</span></div>
+                    <p>Authentic Kerala-style banana chips, handcrafted with pure ingredients.</p>
+                    <button class="btn btn-primary" onclick="app.router('products')">Explore Flavors</button>
+                </div>
+            </div>
+
+            <!-- Horizontal Scroll USP -->
+            <div class="usp-scroller">
+                <div class="usp-card-mini">
+                    <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M12,16L19.36,10.27L21,9L12,2L3,9L4.63,10.27M12,18.54L4.62,12.81L3,14.07L12,21.07L21,14.07L19.37,12.8L12,18.54Z" /></svg></div>
+                    <span class="usp-title-mini">Thin & Crispy</span>
+                    <p class="usp-desc-mini">Wafer-thin texture</p>
+                </div>
+                <div class="usp-card-mini">
+                    <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" /></svg></div>
+                    <span class="usp-title-mini">100% Homemade</span>
+                    <p class="usp-desc-mini">Small batch recipe</p>
+                </div>
+                <div class="usp-card-mini">
+                    <div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></div>
+                    <span class="usp-title-mini">Desi Masalas</span>
+                    <p class="usp-desc-mini">Hand-pounded spices</p>
+                </div>
+            </div>
+
+            <div style="padding-bottom: 40px;">
+                <h2 class="section-title">Best Sellers</h2>
+                <div id="home-featured-products" class="products-grid">
+                    <!-- Products injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: PRODUCTS LIST -->
+        <section id="view-products" class="hidden">
+            <div style="padding-top: 30px;">
+                <h2 class="section-title">All Flavors</h2>
+                <div class="divider-ornament" style="margin-left: 20px;"><span>♦</span></div>
+            </div>
+            <div id="products-list-container" class="products-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- VIEW: SINGLE PRODUCT -->
+        <section id="view-product-detail" class="hidden">
+            <!-- Details injected via JS -->
+            <div id="product-detail-content" class="product-detail-layout"></div>
+        </section>
+
+    </main>
+
+    <!-- PROMO POPUP -->
+    <div id="promo-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-close" onclick="app.closePromo()">✕</div>
+            <!-- Using RAW GitHub User Content link for reliability -->
+            <img src="https://raw.githubusercontent.com/Demodog-ai/BB/main/Banana%20Bytes%20(1).png" alt="Combo Offer" style="width: 100%; display: block; margin-bottom: 15px;">
+            <div style="padding: 0 20px;">
+                <h3 style="color: var(--maroon); margin-bottom: 10px; font-size: 1.5rem;">Special Combo Offer!</h3>
+                <p style="color: #666; margin-bottom: 15px; font-size: 0.9rem;">Get our bestsellers in one exclusive pack.</p>
+                <button class="btn btn-whatsapp" onclick="app.orderCombo()" style="width: 100%; animation: floatPulse 2s infinite;">
+                    Order Combo Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #2C1810; color: #E6D5C3; padding: 40px 20px; text-align: left; margin-top: 40px;">
+        <h3 style="font-weight: 700; font-size: 1.5rem; margin-bottom: 10px; color: var(--gold);">Banana Bytes</h3>
+        <p style="color: #bfa68a; font-size: 0.9rem; margin-bottom: 20px;">Celebrating the Spirit of India, One Chip at a Time.</p>
+        <p style="font-size: 0.75rem; opacity: 0.6;">© 2026 Banana Bytes Inc.</p>
+    </footer>
+</div>
+
+    <script>
+        /* ========================
+           APP LOGIC (app.js)
+           ======================== */
+
+        const app = {
+            data: {
+                // PHONE NUMBER FOR WHATSAPP
+                phone: "919765773828", 
+
+                // PROMO AD SETTINGS
+                promoCount: 0,
+                maxPromos: 4, // 1st appearance + 3 repeats
+
+                products: [
+                    {
+                        id: 1,
+                        name: "Classic Salted",
+                        price: 105,
+                        desc: "Golden fried banana chips lightly tossed in rock salt.",
+                        longDesc: "A timeless classic. Finest Nendran bananas from Kerala, sliced wafer-thin and fried in pure coconut oil until golden. Finished with a delicate dusting of rock salt.",
+                        weight: "200g",
+                        shelfLife: "4 Months",
+                        ingredients: "Banana, Edible Vegetable Oil (Palm Oil), Rock Salt, spices",
+                        inStock: true,
+                        image: "https://raw.githubusercontent.com/Demodog-ai/BB/main/Gemini_Generated_Image_4webim4webim4web.png"
+                    },
+                    {
+                        id: 2,
+                        name: "Masala Magic",
+                        price: 105,
+                        desc: "Chatpata Indian spices coating every crunch.",
+                        longDesc: "A festive explosion of flavors. Our secret 'Chaat' blend features roasted cumin, dry mango powder (Amchur), and coriander. The perfect companion for your evening Masala Chai.",
+                        weight: "200g",
+                        shelfLife: "4 Months",
+                        ingredients: "Banana, Edible Vegetable Oil (Palm Oil), Rock Salt, spices",
+                        inStock: true,
+                        image: "https://raw.githubusercontent.com/Demodog-ai/BB/main/Gemini_Generated_Image_1zzr3j1zzr3j1zzr.png"
+                    }
+                ]
+            },
+
+            // === INITIALIZATION ===
+            init: function() {
+                this.renderProductGrid('home-featured-products');
+                this.renderProductGrid('products-list-container');
+                this.router('products');
+
+                // Trigger 1st Promo Ad after 5 seconds
+                setTimeout(() => {
+                    this.showPromo();
+                }, 5000);
+            },
+
+            // === PROMO FUNCTIONS ===
+            showPromo: function() {
+                // Check if we reached the limit (should generally be handled by scheduler, but double check)
+                if (this.data.promoCount >= this.data.maxPromos) return;
+
+                document.getElementById('promo-modal').classList.add('active');
+                this.data.promoCount++;
+            },
+
+            closePromo: function() {
+                document.getElementById('promo-modal').classList.remove('active');
+
+                // Schedule next promo if we haven't reached the limit
+                // "After 1st appearance... display after every 20 sec 3 times"
+                if (this.data.promoCount < this.data.maxPromos) {
+                    setTimeout(() => {
+                        this.showPromo();
+                    }, 20000); // 20 seconds
+                }
+            },
+
+            orderCombo: function() {
+                const text = `Namaste Banana Bytes! I saw the *Combo Offer* ad and I want to order it.\n\nPlease share details.`;
+                const encodedText = encodeURIComponent(text);
+                const url = `https://wa.me/${this.data.phone}?text=${encodedText}`;
+                window.open(url, '_blank');
+                
+                // If they order, we close the promo. 
+                // Optionally, we could stop future promos here by setting this.data.promoCount = this.data.maxPromos;
+                // For now, it behaves as requested (cycle continues if closed).
+                this.closePromo();
+            },
+
+            // === ROUTING (SPA LOGIC) ===
+            router: function(viewName, param = null) {
+                document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+                
+                const view = document.getElementById(`view-${viewName}`);
+                if (view) {
+                    view.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }
+
+                if (viewName === 'product-detail' && param) {
+                    this.renderProductDetail(param);
+                }
+            },
+
+            // === RENDER LOGIC ===
+            renderProductGrid: function(containerId) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                container.innerHTML = '';
+                
+                this.data.products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+
+                    const imageContent = product.image 
+                        ? `<img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` 
+                        : `<svg viewBox="0 0 24 24"><path d="M21.9 8.9V7.5C21.9 6.2 21 5.1 19.8 4.9C19.4 4.8 19 4.9 18.6 5.1C17.6 3.7 15.9 2.8 14 2.8C12.8 2.8 11.6 3.2 10.7 4C10.5 4 10.3 4 10.1 4C6.5 4 3.3 6.6 2.6 10.2L2.1 12.9C1.9 13.7 2.4 14.5 3.2 14.7C4 14.9 4.8 14.4 5 13.6L5.5 10.8C6 8.3 8.3 6.5 10.9 6.8C11.5 6.9 12.1 7.2 12.6 7.6C11.4 8.7 10.6 10.1 10.3 11.7C10.1 12.5 10.6 13.3 11.4 13.5C11.5 13.5 11.6 13.5 11.7 13.5C12.4 13.5 13 13 13.2 12.3C13.3 11.5 13.7 10.7 14.3 10.1C14.7 10.4 15.2 10.6 15.8 10.7V11.2C15.8 12.5 16.7 13.6 17.9 13.8C18.7 14 19.5 13.5 19.6 12.7C19.8 11.9 19.3 11.1 18.5 10.9C18.1 10.8 17.8 10.5 17.8 10.1V8.9C17.8 8.4 17.9 8 18.2 7.6C18.6 7.2 19.2 6.9 19.8 6.9C20.4 6.9 21.9 7.3 21.9 8.9Z"/></svg>`;
+
+                    card.innerHTML = `
+                        <div class="product-img-box" onclick="app.router('product-detail', ${product.id})">
+                            <span class="stock-badge">${product.inStock ? 'In Stock' : 'Out of Stock'}</span>
+                            ${imageContent}
+                        </div>
+                        <div class="card-content">
+                            <h3 class="p-name">${product.name}</h3>
+                            <span class="p-meta">Net Wt: ${product.weight}</span>
+                            <p class="p-desc">${product.desc}</p>
+                            <div class="p-price-row">
+                                <div>
+                                    <span class="p-price-old">₹150</span>
+                                    <span class="p-price">₹${product.price}</span>
+                                </div>
+                            </div>
+                            <!-- UPDATED BUTTON: Redirects to Detail Page instead of WhatsApp directly -->
+                            <button class="btn btn-primary" onclick="app.router('product-detail', ${product.id})">
+                                Buy Now
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            },
+
+            renderProductDetail: function(id) {
+                const product = this.data.products.find(p => p.id === id);
+                const container = document.getElementById('product-detail-content');
+                
+                if (!product) return;
+
+                const imageContent = product.image 
+                    ? `<img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` 
+                    : `<svg viewBox="0 0 24 24"><path d="M21.9 8.9V7.5C21.9 6.2 21 5.1 19.8 4.9C19.4 4.8 19 4.9 18.6 5.1C17.6 3.7 15.9 2.8 14 2.8C12.8 2.8 11.6 3.2 10.7 4C10.5 4 10.3 4 10.1 4C6.5 4 3.3 6.6 2.6 10.2L2.1 12.9C1.9 13.7 2.4 14.5 3.2 14.7C4 14.9 4.8 14.4 5 13.6L5.5 10.8C6 8.3 8.3 6.5 10.9 6.8C11.5 6.9 12.1 7.2 12.6 7.6C11.4 8.7 10.6 10.1 10.3 11.7C10.1 12.5 10.6 13.3 11.4 13.5C11.5 13.5 11.6 13.5 11.7 13.5C12.4 13.5 13 13 13.2 12.3C13.3 11.5 13.7 10.7 14.3 10.1C14.7 10.4 15.2 10.6 15.8 10.7V11.2C15.8 12.5 16.7 13.6 17.9 13.8C18.7 14 19.5 13.5 19.6 12.7C19.8 11.9 19.3 11.1 18.5 10.9C18.1 10.8 17.8 10.5 17.8 10.1V8.9C17.8 8.4 17.9 8 18.2 7.6C18.6 7.2 19.2 6.9 19.8 6.9C20.4 6.9 21.9 7.3 21.9 8.9Z"/></svg>`;
+
+                container.innerHTML = `
+                    <div class="detail-image">
+                        ${imageContent}
+                    </div>
+                    <div class="detail-info">
+                        <h1>${product.name}</h1>
+                        <div class="divider-ornament"><span>♦</span></div>
+                        
+                        <div class="p-price-row" style="justify-content: flex-start;">
+                            <span class="p-price-old" style="font-size: 1.2rem;">₹150</span>
+                            <div class="detail-price" style="margin:0;">₹${product.price}</div>
+                        </div>
+
+                        <p style="color:var(--text-light); margin-bottom: 20px; font-size: 1rem; line-height: 1.6;">${product.longDesc}</p>
+                        
+                        <div class="meta-grid">
+                            <div class="meta-item">
+                                <strong>Net Weight</strong>
+                                <span>${product.weight}</span>
+                            </div>
+                            <div class="meta-item">
+                                <strong>Shelf Life</strong>
+                                <span>${product.shelfLife}</span>
+                            </div>
+                            <div class="meta-item">
+                                <strong>Key Ingredients</strong>
+                                <span>${product.ingredients}</span>
+                            </div>
+                        </div>
+                        
+                        <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">
+                            *Includes all taxes. Free delivery on orders above ₹500.
+                        </p>
+                    </div>
+
+                    <!-- FIXED BOTTOM BAR -->
+                    <div class="fixed-bottom-bar">
+                        <button class="btn btn-whatsapp" onclick="app.openWhatsApp(${product.id})">
+                            Order on WhatsApp
+                        </button>
+                    </div>
+                `;
+            },
+
+            openWhatsApp: function(id) {
+                const product = this.data.products.find(p => p.id === id);
+                if(!product) return;
+
+                const text = `Namaste Banana Bytes! I want to order:
+*${product.name}*
+Price: ₹${product.price}
+
+Please share payment & delivery details.`;
+
+                const encodedText = encodeURIComponent(text);
+                const url = `https://wa.me/${this.data.phone}?text=${encodedText}`;
+                window.open(url, '_blank');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+    </script>
+</div>
+</body>
+</html>
